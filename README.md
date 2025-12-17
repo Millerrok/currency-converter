@@ -28,5 +28,8 @@ Currency data is mocked at this stage.
 
 ## Getting Started
 ```bash
+copy .env.example → .env.local
+paste API key
+
 pnpm install
 pnpm dev
