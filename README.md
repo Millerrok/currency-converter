@@ -1,54 +1,32 @@
-# Currency Converter — User Guide
+# Currency Converter
 
-## Overview
-Currency Converter is a simple web application that allows users to convert an amount
-from one currency to another.
-
-The application is built with a focus on:
-- clarity and simplicity
-- accessibility
-- mobile-first responsive layout
-- feature-oriented architecture
-
-At the current stage, currency data is mocked.
-API integration is planned as a next step.
-
----
-
-## Application Interface
+A small React application for converting currencies.
+Built as a test project with focus on architecture, UI quality, and clarity.
 
 ![Currency Converter UI](./assets/Screenshot.png)
 
 ---
 
-## How to Use
+## What it does
+- Converts an entered amount from one currency to another
+- Allows selecting source and target currencies
+- Supports swapping currencies
+- Displays the result in a readable format
 
-### 1. Enter amount
-In the **Amount** field, enter the numeric value you want to convert.
-
-- Only numeric input is expected
-- Decimal values are supported
-
----
-
-### 2. Select source currency
-In the **From** dropdown:
-- choose the currency you want to convert **from**
-- the selected currency code and name will be displayed
+Currency data is mocked at this stage.
 
 ---
 
-### 3. Select target currency
-In the **To** dropdown:
-- choose the currency you want to convert **to**
+## Tech Stack
+- React + TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- pnpm
 
 ---
 
-### 4. Swap currencies
-Use the **swap button (⇅)** between the currency selectors to quickly swap
-the source and target currencies.
-
----
-
-### 5. View conversion result
-The **Conversion** section displays the result in a clear format:
+## Getting Started
+```bash
+pnpm install
+pnpm dev
