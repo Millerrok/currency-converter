@@ -3,8 +3,3 @@ export type Currency = {
     code: string
     name: string
 }
-
-export type CurrencyPair = {
-    from: string
-    to: string
-}
