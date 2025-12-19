@@ -1,4 +1,4 @@
-import {useMemo, useRef, useState} from "react"
+import {useMemo, useState} from "react"
 import {useCurrenciesQuery} from "./useCurrenciesQuery"
 import {useConvertQuery} from "./useConvertQuery"
 import {parseAmount} from "./amount"

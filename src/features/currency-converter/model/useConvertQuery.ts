@@ -8,7 +8,6 @@ type convertQueryProps = {
 };
 
 export function useConvertQuery({amount, from, to}: convertQueryProps) {
-    console.log(amount, from, to);
     const enabled = !!(amount && from && to);
 
     return useQuery({

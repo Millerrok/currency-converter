@@ -4,8 +4,6 @@ import {DEFAULT_CURRENCIES} from "@/features/currency-converter/model/defaultCur
 import type {CurrencyApiDto} from "@/features/currency-converter/api/types.ts";
 
 export function useCurrenciesQuery() {
-    console.log('useCurrenciesQuery');
-
     return useQuery({
         queryKey: ["currencies"],
         queryFn: ({signal}) => getCurrencies(signal),

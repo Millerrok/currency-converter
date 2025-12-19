@@ -28,10 +28,10 @@ export function ResultSection() {
 
     const viewState: ResultViewState =
         amount.trim() === ""
-            ? "empty"
-            : isConverting
-                ? "loading"
-                : "ready"
+        	? "empty"
+        	: isConverting
+        		? "loading"
+        		: "ready"
 
     return (
         <Field label="Result" htmlFor="result">
