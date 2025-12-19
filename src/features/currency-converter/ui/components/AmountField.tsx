@@ -1,24 +1,36 @@
-import { Input } from "@/components/ui/input"
+import {Input} from "@/components/ui/input"
+import {Field} from "./Field"
+import {useCurrencyConverterContext} from "../CurrencyConverterProvider"
 
-type Props = {
-    id: string
-    value: string
-    onChange: (next: string) => void
-}
+const AMOUNT_REGEX = /^[0-9]*[.,]?[0-9]*$/;
 
-export function AmountField({ id, value, onChange }: Props) {
+export function AmountField() {
+    const {amount, setAmount} = useCurrencyConverterContext();
+
+    function handleChange(value: string) {
+        if (value === "" || AMOUNT_REGEX.test(value)) {
+            setAmount(value)
+        }
+    }
+
+    const showHint = !(amount.trim());
+
     return (
-        <div className="space-y-2">
-            <label htmlFor={id} className="text-sm font-medium">
-                Amount
-            </label>
+        <Field label="Amount" htmlFor="amount">
             <Input
-                id={id}
+                id="amount"
+                value={amount}
+                onChange={(e) => handleChange(e.target.value)}
                 inputMode="decimal"
-                placeholder="0.00"
-                value={value}
-                onChange={(e) => onChange(e.target.value)}
+                placeholder="Enter amount"
             />
-        </div>
+            <>
+                {showHint && (
+                    <p className="text-sm text-muted-foreground">
+                        Insert amount to convert
+                    </p>
+                )}
+            </>
+        </Field>
     )
 }

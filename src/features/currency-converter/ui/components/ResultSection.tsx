@@ -1,17 +1,48 @@
-import { useCurrencyConverterContext } from "./CurrencyConverterProvider"
+import { Field } from "./Field"
+import { useCurrencyConverterContext } from "../CurrencyConverterProvider"
+import {JSX} from "react";
+
+type ResultViewState = "empty" | "loading" | "ready"
+
+const renderResult: Record<ResultViewState,
+    (ctx: {
+        amount: string
+        from: string
+        to: string
+        result: number | null
+    }) => JSX.Element
+> = {
+    empty: () => (
+        <span className="text-muted-foreground">Insert amount to see the result</span>
+    ),
+    loading: () => (
+        <span className="text-muted-foreground">Converting…</span>
+    ),
+    ready: ({ amount, from, to, result }) => (
+        <span>{amount} {from} = {result ?? "—"} {to}</span>
+    ),
+}
 
 export function ResultSection() {
-    const { amount, from, to, result } = useCurrencyConverterContext()
+    const { amount, from, to, result, isConverting } = useCurrencyConverterContext();
 
-    const displayAmount = amount?.trim() ? amount : "—"
-    const displayResult = result === null ? "—" : String(result)
+    const viewState: ResultViewState =
+        amount.trim() === ""
+            ? "empty"
+            : isConverting
+                ? "loading"
+                : "ready"
 
     return (
-        <div className="rounded-md border p-4 text-sm">
-            <div className="font-medium">Conversion</div>
-            <div className="mt-2">
-                {displayAmount} {from} = {displayResult} {to}
+        <Field label="Result" htmlFor="result">
+            <div
+                id="result"
+                className="rounded-md border bg-background px-3 py-2 text-sm"
+                aria-live="polite"
+                role="status"
+            >
+                {renderResult[viewState]({ amount, from, to, result })}
             </div>
-        </div>
+        </Field>
     )
 }

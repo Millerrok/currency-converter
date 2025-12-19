@@ -1,32 +1,38 @@
-import { Button } from "@/components/ui/button"
-import { Field } from "./Field"
-import { CurrencySelect } from "./CurrencySelect"
-import { useCurrencyConverterContext } from "./CurrencyConverterProvider"
+import {Button} from "@/components/ui/button";
+import {Field} from "./Field";
+import {CurrencySelect} from "./CurrencySelect";
+import {useCurrencyConverterContext} from "../CurrencyConverterProvider";
 
 export function CurrencyRow() {
-    const { currencies, currenciesStatus, from, to, setFrom, setTo, swap } =
-        useCurrencyConverterContext()
-
-    const disabled = currenciesStatus === "loading"
+    const {
+        currencies,
+        isCurrenciesLoading,
+        from,
+        to,
+        setFrom,
+        setTo,
+        swap
+    } = useCurrencyConverterContext();
 
     return (
-        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-end">
             <Field label="From" htmlFor="from">
                 <CurrencySelect
                     id="from"
                     value={from}
                     currencies={currencies}
                     onChange={setFrom}
-                    disabled={disabled}
+                    disabled={isCurrenciesLoading}
+                    className="w-full"
                 />
             </Field>
 
             <Button
                 type="button"
-                variant="outline"
-                className="mb-1"
+                variant="gost"
+                className="h-10 w-10 mx-2 self-end"
                 onClick={swap}
-                disabled={disabled}
+                disabled={isCurrenciesLoading}
                 aria-label="Swap currencies"
             >
                 ⇅
@@ -38,7 +44,7 @@ export function CurrencyRow() {
                     value={to}
                     currencies={currencies}
                     onChange={setTo}
-                    disabled={disabled}
+                    disabled={isCurrenciesLoading}
                 />
             </Field>
         </div>
