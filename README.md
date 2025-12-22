@@ -73,17 +73,6 @@ pnpm install
 
 ### Run the Application
 
-Production-like build (recommended)
-
-```bash
-pnpm build
-pnpm preview
-```
-
-The application available on http://localhost:4173
-
-Development mode (optional)
-
 ```bash
 pnpm dev
 ```
