@@ -87,3 +87,10 @@ Development mode (optional)
 ```bash
 pnpm dev
 ```
+
+## Assumptions & Decisions
+
+- **Component library choice:** I used shadcn/ui (Radix primitives) + Tailwind to get accessible components quickly (keyboard navigation, focus management, ARIA) without spending time on custom UI.
+- **Currency list performance:** Rendering ~160 currency options inside a native `Select` caused noticeable UI lag in the initial implementation.
+- **Virtualization attempt:** I experimented with list virtualization, but for `Select` it introduces a UX issue: when the selected item gets virtualized out of the DOM, the trigger may lose the ability to render the selected label consistently (flickering/empty value while scrolling).
+- **Final approach:** I switched to a `Popover` + searchable list (combobox-like) pattern. This keeps accessibility, improves interaction (search), and avoids the selected-label issue while keeping rendering cost low.
