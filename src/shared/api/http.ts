@@ -1,6 +1,8 @@
 import axios from "axios"
 
-const baseURL = import.meta.env.VITE_CURRENCY_API_BASE_URL as string | undefined
+const VITE_CURRENCY_API_BASE_URL = 'https://api.currencybeacon.com/v1'
+
+const baseURL = VITE_CURRENCY_API_BASE_URL
 const apiKey = import.meta.env.VITE_CURRENCY_API_KEY as string | undefined
 
 if (!baseURL) throw new Error("Missing VITE_CURRENCY_API_BASE_URL")
@@ -12,6 +14,6 @@ export const http = axios.create({
 })
 
 http.interceptors.request.use((config) => {
-    config.params = { ...(config.params ?? {}), api_key: apiKey }
+    config.params = {...(config.params ?? {}), api_key: apiKey}
     return config
 })
